@@ -1,7 +1,7 @@
 from time import sleep
 import requests
 import os
-
+import streamlit as st
 
 
 #cool utility library i made :)
@@ -37,7 +37,7 @@ class Player:
         self.LOCATION_COINS = 0
 
 def playerLoad(player):
-    nameInput = input("What is the name of your account? ")
+    nameInput = st.text_area("What is the name of your account? ")
     filename = f"assets/user/runtime/{nameInput}.fblasave"
     
 
@@ -45,7 +45,7 @@ def playerLoad(player):
         with open(filename, "r") as f:
             saveFile = f.read()
     except Exception:
-            print("Your account wasn't found, create a new account please.")
+            st.write("Your account wasn't found, create a new account please.")
             sleep(1)
             return False
 
@@ -56,27 +56,27 @@ def playerLoad(player):
         player.LOCATION_COINS = int(readable[1])
         player.achievements.extend(readable[2:])
     except Exception:
-        print("There was an error in the files save formatting.")
+        st.write("There was an error in the files save formatting.")
         return False
 
     return True
 
 def locationCoinAdder(player, amount):
-    print(f"+{amount} LOCATION COINS!")
+    st.write(f"+{amount} LOCATION COINS!")
     sleep(1)
     player.LOCATION_COINS += amount
-    print(f"Current locations coins: {player.LOCATION_COINS}")
+    st.write(f"Current locations coins: {player.LOCATION_COINS}")
     sleep(1)
 
 def achievmentAwarder(player, name, description):
-    print("+1 ACHIEVMENT!")
+    st.write("+1 ACHIEVMENT!")
     player.achievements.append(name)
     sleep(1)
-    print(f"Achievment Name: {str(name)}")
+    st.write(f"Achievment Name: {str(name)}")
     sleep(0.7)
-    print(f"Achievment Description: {str(description)}")
+    st.write(f"Achievment Description: {str(description)}")
     sleep(2)
-    print("")
+    st.write("")
 
 def playerSave(player):
     filename = f"assets/user/runtime/{player.name}.fblasave"
@@ -85,27 +85,27 @@ def playerSave(player):
         f.write(f"{player.name}|{player.LOCATION_COINS}|")
         f.write("|".join(player.achievements))
 
-    print("Saved!")
+    st.write("Saved!")
     sleep(1)
 
 def greet():
-    print("Welcome to our FBLA team's Interactive Program:")
+    st.write("Welcome to our FBLA team's Interactive Program:")
     sleep(1)
-    print("Created by Chand, Beck, and Benji:")
+    st.write("Created by Chand, Beck, and Benji:")
     sleep(0.8)
-    print("Drumroll please.....")
+    st.write("Drumroll please.....")
     sleep(1.15)
-    print("The Q/A Interactive Game!")
+    st.write("The Q/A Interactive Game!")
     sleep(2)
-    print("")
-    print("So the way this is going to work is going to be fun.")
+    st.write("")
+    st.write("So the way this is going to work is going to be fun.")
     sleep(2)
-    print("")
-    print("So theres going to a small monetary system called LOCATION COINS!")
+    st.write("")
+    st.write("So theres going to a small monetary system called LOCATION COINS!")
     sleep(1.5)
-    print("You can gain these from answering questions truthfully about places you've been.")
+    st.write("You can gain these from answering questions truthfully about places you've been.")
     sleep(1.5)
-    print("But that's enough of your time, let's ask some questions from you.")
+    st.write("But that's enough of your time, let's ask some questions from you.")
     sleep(2)
 
 def getLocation(zipcode, api_key): #source 2
@@ -131,14 +131,14 @@ def getLocation(zipcode, api_key): #source 2
 
 #Q/A part
 def askDecision(choice1):
-    print("") #newline
+    st.write("") #newline
     
-    print("Back to you, now.")
+    st.write("Back to you, now.")
     sleep(0.7)
-    print("Answer these questions truthfully as well.")
+    st.write("Answer these questions truthfully as well.")
     sleep(2)
 
-    print(f"Have you ever been to {choice1} (y/n)?")
-    returnInput = str(input(">> "))
+    st.write(f"Have you ever been to {choice1} (y/n)?")
+    returnInput = str(st.radio(">> "))
 
     return returnInput
